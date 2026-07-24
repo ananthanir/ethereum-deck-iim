@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f4fb;
+  --heading: #10122a;
+  --body: #333752;
+  --muted: #565c7d;
+  --faint: #767c9e;
+
+  --surface: rgba(16, 18, 38, 0.035);
+  --surface-strong: rgba(16, 18, 38, 0.06);
+  --surface-weak: rgba(16, 18, 38, 0.02);
+  --surface-hover: rgba(16, 18, 38, 0.09);
+  --hairline: rgba(16, 18, 38, 0.1);
+  --hairline-strong: rgba(16, 18, 38, 0.16);
+  --card-shadow: 0 1px 2px rgba(16, 18, 38, 0.05), 0 12px 28px -12px rgba(16, 18, 38, 0.14);
+
+  --accent-cyan: #0e7490;
+  --accent-indigo: #4338ca;
+  --accent-fuchsia: #a21caf;
+  --accent-emerald: #047857;
+  --accent-rose: #be123c;
+
+  --table-head-bg: rgba(67, 56, 202, 0.1);
+  --table-head-fg: #312e81;
+
+  --tint-cyan-bg: rgba(14, 116, 144, 0.07);
+  --tint-cyan-border: rgba(14, 116, 144, 0.32);
+  --tint-indigo-bg: rgba(67, 56, 202, 0.07);
+  --tint-indigo-border: rgba(67, 56, 202, 0.3);
+  --tint-fuchsia-bg: rgba(162, 28, 175, 0.07);
+  --tint-fuchsia-border: rgba(162, 28, 175, 0.3);
+  --tint-emerald-bg: rgba(4, 120, 87, 0.08);
+  --tint-emerald-border: rgba(4, 120, 87, 0.32);
+
+  --blob-1: rgba(79, 70, 229, 0.14);
+  --blob-2: rgba(192, 38, 211, 0.1);
+  --blob-3: rgba(8, 145, 178, 0.1);
+
+  --grad-1: #0e7490;
+  --grad-2: #4338ca;
+  --grad-3: #a21caf;
+}
+
+.dark {
+  --background: #06061a;
+  --heading: #ffffff;
+  --body: #dfe2f2;
+  --muted: #c2c7de;
+  --faint: #8b91b0;
+
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-strong: rgba(255, 255, 255, 0.06);
+  --surface-weak: rgba(255, 255, 255, 0.02);
+  --surface-hover: rgba(255, 255, 255, 0.15);
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.15);
+  --card-shadow: none;
+
+  --accent-cyan: #67e8f9;
+  --accent-indigo: #a5b4fc;
+  --accent-fuchsia: #f0abfc;
+  --accent-emerald: #6ee7b7;
+  --accent-rose: #fda4af;
+
+  --table-head-bg: rgba(99, 102, 241, 0.25);
+  --table-head-fg: #e0e7ff;
+
+  --tint-cyan-bg: rgba(34, 211, 238, 0.07);
+  --tint-cyan-border: rgba(34, 211, 238, 0.3);
+  --tint-indigo-bg: rgba(129, 140, 248, 0.08);
+  --tint-indigo-border: rgba(129, 140, 248, 0.3);
+  --tint-fuchsia-bg: rgba(232, 121, 249, 0.07);
+  --tint-fuchsia-border: rgba(232, 121, 249, 0.3);
+  --tint-emerald-bg: rgba(52, 211, 153, 0.1);
+  --tint-emerald-border: rgba(52, 211, 153, 0.3);
+
+  --blob-1: rgba(79, 70, 229, 0.2);
+  --blob-2: rgba(192, 38, 211, 0.15);
+  --blob-3: rgba(6, 182, 212, 0.1);
+
+  --grad-1: #67e8f9;
+  --grad-2: #a5b4fc;
+  --grad-3: #f0abfc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-weak: var(--surface-weak);
+  --color-surface-hover: var(--surface-hover);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-indigo: var(--accent-indigo);
+  --color-accent-fuchsia: var(--accent-fuchsia);
+  --color-accent-emerald: var(--accent-emerald);
+  --color-accent-rose: var(--accent-rose);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--body);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(98, 126, 234, 0.4);
+}
+
+/* Theme-aware composite utilities (color pairs CSS-vars can't express as a single Tailwind token) */
+
+/* Center slide content vertically, but fall back to top-aligned when it
+   overflows the scroll container — plain `justify-content: center` clips the
+   top of overflowing content and makes it unreachable (common on phones). */
+.slide-body {
+  justify-content: center;
+}
+@supports (justify-content: safe center) {
+  .slide-body {
+    justify-content: safe center;
+  }
+}
+
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--card-shadow);
+}
+
+.chip {
+  background: var(--surface-strong);
+  border: 1px solid var(--hairline-strong);
+}
+
+.nav-btn {
+  background: var(--surface-strong);
+  border: 1px solid var(--hairline-strong);
+  transition: background 150ms ease;
+}
+.nav-btn:hover {
+  background: var(--surface-hover);
+}
+
+.tint-cyan {
+  background: var(--tint-cyan-bg);
+  border-color: var(--tint-cyan-border);
+}
+.tint-indigo {
+  background: var(--tint-indigo-bg);
+  border-color: var(--tint-indigo-border);
+}
+.tint-fuchsia {
+  background: var(--tint-fuchsia-bg);
+  border-color: var(--tint-fuchsia-border);
+}
+.tint-emerald {
+  background: var(--tint-emerald-bg);
+  border-color: var(--tint-emerald-border);
+}
+.tint-cyan:hover,
+.tint-indigo:hover,
+.tint-fuchsia:hover,
+.tint-emerald:hover {
+  filter: brightness(1.12);
+}
+
+.table-head {
+  background: var(--table-head-bg);
+  color: var(--table-head-fg);
+}
+
+.grad-text {
+  background-image: linear-gradient(90deg, var(--grad-1), var(--grad-2), var(--grad-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes slide-enter {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.slide-enter {
+  animation: slide-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
